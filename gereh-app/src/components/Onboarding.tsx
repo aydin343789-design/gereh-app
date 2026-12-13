@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { ArrowLeft, KeyRound, Lock, RefreshCw, ShieldCheck, WifiOff } from 'lucide-react';
 import { formatKeyShort, generateIdentity } from '../core/crypto';
 import { makeHandle } from '../core/encoding';
+import gerehLogo from '../assets/gereh-logo.jpg';
 import type { LocalIdentity } from '../core/types';
 
 interface OnboardingProps {
@@ -47,18 +48,12 @@ export const Onboarding: React.FC<OnboardingProps> = ({ isolatedMode = false, on
         }}
       >
         <div className="flex flex-col items-center text-center mb-6">
-          <div
-            className="w-20 h-20 rounded-full flex items-center justify-center shadow-lg mb-4"
-            style={{ background: 'linear-gradient(135deg, #3da2f5 0%, #247bd7 100%)' }}
-          >
-            {/* Clean custom Gereh knot emblem */}
-            <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
-              <circle cx="13" cy="21" r="5" stroke="white" strokeWidth="2.8" />
-              <circle cx="29" cy="13" r="5" stroke="white" strokeWidth="2.8" />
-              <circle cx="29" cy="29" r="5" stroke="white" strokeWidth="2.8" />
-              <path d="M17.5 18.8L24.5 15.2M17.5 23.2L24.5 26.8" stroke="white" strokeWidth="2.8" strokeLinecap="round" />
-            </svg>
-          </div>
+          <img
+            src={gerehLogo}
+            alt="نشان گره"
+            className="w-24 h-24 rounded-3xl object-cover shadow-xl mb-4 border"
+            style={{ borderColor: 'var(--tg-border)' }}
+          />
           <h1 className="text-2xl font-extrabold tracking-tight" style={{ color: 'var(--tg-text)' }}>
             گره
           </h1>
